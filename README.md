@@ -1,46 +1,168 @@
-# Getting Started with Create React App
+# Classical Guitar Learning App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A web-based interactive guitar learning application built with React and TypeScript that combines real-time audio pitch detection with visual learning aids.
 
-## Available Scripts
+## Overview
 
-In the project directory, you can run:
+This app helps guitarists learn and practice by providing:
+- **Real-time pitch detection** - Listen to your guitar and get instant feedback on which notes you're playing
+- **Interactive guitar fretboard** - Visual representation of all fretboard positions with note names
+- **Sheet music display** - Musical notation using VexFlow library
+- **Note matching feedback** - Visual confirmation when you play the correct note
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+### 🎵 Audio Pitch Detection
+- Uses Web Audio API and PitchFinder library for real-time audio analysis
+- Detects guitar frequencies (80-800 Hz range optimized for guitar)
+- Converts frequencies to musical note names with octave information
+- Provides visual feedback for correct/incorrect note matches
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+### 🎸 Interactive Guitar Fretboard
+- Displays standard 6-string guitar tuning (E-A-D-G-B-E)
+- Shows all 13 fret positions (0-12 frets)
+- All notes are visible on the fretboard at all times
+- Highlights the currently selected or detected note
+- Includes fret markers for position reference (dots at 3rd, 5th, 7th, 9th frets; double dots at 12th)
+- String labels and fret numbers for easy navigation
 
-### `npm test`
+### 🎼 Sheet Music Display
+- Powered by VexFlow for professional music notation rendering
+- Shows treble clef with 4/4 time signature
+- Dynamically updates to display the current target note
+- Fallback display when VexFlow encounters rendering issues
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 🎛️ User Controls
+- Note selection buttons (E4, A4, D4, G4, B4) for practice targets
+- Start/Stop listening button with visual recording indicator
+- Real-time note feedback with success/error states
 
-### `npm run build`
+## Technical Architecture
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Core Technologies
+- **React 19** - UI framework
+- **TypeScript** - Type safety and better development experience
+- **VexFlow** - Music notation rendering
+- **PitchFinder** - Audio pitch detection algorithms
+- **Web Audio API** - Real-time audio processing
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Component Structure
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+#### `App.tsx` (Main Component)
+- Central state management for current note, detected note, and listening state
+- Orchestrates communication between all child components
+- Handles note matching logic and user interactions
+- Layout: Header with controls → Fretboard (top, 200px height) → Sheet Music (bottom, flex-grow)
 
-### `npm run eject`
+#### `AudioPitchDetector.tsx`
+- Manages microphone access and audio stream
+- Uses autocorrelation (AMDF algorithm) for pitch detection
+- Converts frequencies to note names using mathematical formula
+- Handles browser compatibility and error states
+- Real-time audio processing with requestAnimationFrame
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+#### `GuitarFretboard.tsx`
+- Renders interactive fretboard with all note positions
+- Calculates note positions using chromatic scale mathematics
+- Highlights current target notes and detected notes
+- Shows all notes at all times for reference
+- Responsive design that scales to container width
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+#### `SheetMusic.tsx`
+- VexFlow integration for music notation
+- Dynamic note rendering based on current selection
+- Error handling with fallback display
+- SVG-based rendering for crisp display
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+### State Management
+- React hooks (useState) for component state
+- Props drilling for parent-child communication
+- Real-time updates via callback functions
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+### Styling
+- CSS modules for component-specific styling
+- Flexbox layouts for responsive design
+- CSS animations for visual feedback
+- Color coding for correct/incorrect note matching
 
-## Learn More
+## Getting Started
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Prerequisites
+- Node.js (version 16 or higher)
+- Modern web browser with microphone access
+- Microphone permission for pitch detection
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Installation
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm start
+
+# Build for production
+npm run build
+```
+
+### Development Server
+- Runs on `http://localhost:3000`
+- Hot reload enabled for development
+- TypeScript compilation with error checking
+
+## Usage
+
+1. **Grant microphone access** when prompted by your browser
+2. **Select a target note** using the note buttons (E4, A4, D4, G4, B4)
+3. **Click "Listen"** to start pitch detection
+4. **Play the note on your guitar** - the app will detect and display it
+5. **Visual feedback** shows if you're playing the correct note:
+   - ✅ Green with checkmark for correct notes
+   - ❌ Red with X for incorrect notes
+6. **Reference the fretboard** to see all possible positions for any note
+7. **View sheet music** to see the musical notation
+
+## Browser Compatibility
+
+- Chrome (recommended)
+- Firefox
+- Safari
+- Edge
+
+*Note: Microphone access required for pitch detection features*
+
+## Known Limitations
+
+- Optimized for guitar frequency range (80-800 Hz)
+- Requires relatively quiet environment for best detection
+- Single note detection (no chord recognition)
+- Limited to treble clef notation
+
+## Future Enhancement Ideas
+
+- Multiple instrument support
+- Chord detection and display  
+- Practice exercises and lessons
+- Recording and playback functionality
+- MIDI integration
+- Advanced music theory features
+- Multiple clef support (bass clef)
+- Metronome integration
+
+## File Structure
+
+```
+src/
+├── App.tsx                 # Main application component
+├── App.css                 # Global styles and layout
+├── AudioPitchDetector.tsx  # Real-time pitch detection
+├── GuitarFretboard.tsx     # Interactive fretboard display
+├── GuitarFretboard.css     # Fretboard styling
+├── SheetMusic.tsx          # Music notation display
+├── index.tsx               # React app entry point
+├── index.css               # Base styles
+└── setupTests.ts           # Testing configuration
+```
+
+## Contributing
+
+This is a learning project. Feel free to fork and experiment with additional features or improvements.
